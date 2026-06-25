@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiva Dhaba — Pure Vegetarian Indian Dhaba</title>
+  <meta name="description" content="Shiva Dhaba — Authentic Pure Vegetarian Indian food. Enjoy 150+ delicious vegetarian dishes — Tandoori Roti, Paneer Specials, Dal Makhani, Biryani, South Indian & more. Order on WhatsApp!"/>
+  <meta name="keywords" content="vegetarian dhaba, Indian food, paneer, dal makhani, biryani, South Indian, pure veg restaurant"/>
+  <meta property="og:title"       content="Shiva Dhaba — Pure Vegetarian Indian Dhaba"/>
+  <meta property="og:description" content="150+ authentic vegetarian dishes. Order online via WhatsApp."/>
+  <meta property="og:type"        content="restaurant.restaurant"/>
+  <style>
+/* ============================================================
+   SHIVA DHABA — Main Stylesheet
+   Palette: Deep Forest Green · Saffron · Cream · Gold
+   ============================================================ */
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600;700&family=Kalam:wght@400;700&display=swap');
+
+/* ── CSS Custom Properties ── */
+:root {
+  --green-deep:   #1a3a2a;
+  --green-mid:    #2d5a3d;
+  --green-light:  #3d7a52;
+  --saffron:      #e8871e;
+  --saffron-dark: #c4680f;
+  --saffron-glow: #f4a535;
+  --gold:         #c9a227;
+  --gold-light:   #e8c65a;
+  --cream:        #fdf6e3;
+  --cream-dark:   #f0e6c8;
+  --brown-warm:   #8b4513;
+  --white:        #ffffff;
+  --text-dark:    #1a1a1a;
+  --text-mid:     #4a4a4a;
+  --text-light:   #8a8a8a;
+  --shadow-sm:    0 2px 8px rgba(0,0,0,.10);
+  --shadow-md:    0 8px 24px rgba(0,0,0,.14);
+  --shadow-lg:    0 16px 48px rgba(0,0,0,.18);
+  --shadow-gold:  0 4px 20px rgba(201,162,39,.35);
+  --radius:       12px;
+  --radius-lg:    20px;
+  --transition:   all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a  { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ── Typography ── */
+h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--green-deep);
+  margin-bottom: 0.4rem;
+}
+.section-sub {
+  font-size: 1rem;
+  color: var(--text-light);
+  margin-bottom: 2.4rem;
+}
+.section-title span { color: var(--saffron); }
+
+/* ── Utility ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 1.2rem; }
+.section    { padding: 5rem 0; }
+.text-center { text-align: center; }
+.badge {
+  display: inline-block;
+  background: var(--saffron);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.18rem 0.6rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: transparent;
+  transition: var(--transition);
+  padding: 1rem 0;
+}
+.navbar.scrolled {
+  background: var(--green-deep);
+  padding: 0.6rem 0;
+  box-shadow: var(--shadow-md);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.nav-logo-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-gold);
+}
+.nav-logo-text { font-family: 'Playfair Display', serif; color: var(--white); line-height: 1; }
+.nav-logo-text span { display: block; font-size: 1.15rem; font-weight: 700; }
+.nav-logo-text small { font-size: 0.65rem; color: var(--gold-light); letter-spacing: 0.1em; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.nav-links a {
+  color: rgba(255,255,255,.85);
+  font-size: 0.9rem;
+  font-weight: 500;
+  position: relative;
+  transition: color .25s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 2px;
+  background: var(--saffron);
+  transition: width .3s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-cta {
+  background: var(--saffron) !important;
+  color: var(--white) !important;
+  padding: 0.45rem 1.1rem !important;
+  border-radius: 6px !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--saffron-dark) !important; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(26,58,42,.92) 0%, rgba(45,90,61,.85) 50%, rgba(232,135,30,.2) 100%),
+    url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1600&q=80') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(transparent, var(--cream));
+}
+.hero-content {
+  padding: 8rem 0 6rem;
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(232,135,30,.2);
+  border: 1px solid rgba(232,135,30,.4);
+  color: var(--saffron-glow);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hero-title {
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  color: var(--white);
+  margin-bottom: 0.6rem;
+  font-weight: 900;
+}
+.hero-title em { color: var(--saffron-glow); font-style: italic; }
+.hero-tagline {
+  font-family: 'Kalam', cursive;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--gold-light);
+  margin-bottom: 1.6rem;
+}
+.hero-desc {
+  max-width: 520px;
+  color: rgba(255,255,255,.8);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 2.4rem;
+}
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--saffron), var(--saffron-dark));
+  color: var(--white);
+  padding: 0.8rem 1.8rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: var(--transition);
+  box-shadow: 0 4px 16px rgba(232,135,30,.4);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232,135,30,.5);
+}
+.btn-outline {
+  border: 2px solid rgba(255,255,255,.5);
+  color: var(--white);
+  padding: 0.8rem 1.8rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: var(--transition);
+}
+.btn-outline:hover {
+  background: rgba(255,255,255,.12);
+  border-color: var(--white);
+  transform: translateY(-2px);
+}
+.hero-stats {
+  display: flex;
+  gap: 2.4rem;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+.hero-stat { color: var(--white); }
+.hero-stat strong { display: block; font-size: 1.8rem; font-family: 'Playfair Display', serif; color: var(--gold-light); }
+.hero-stat span { font-size: 0.78rem; opacity: .7; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ============================================================
+   FEATURED DISHES
+   ============================================================ */
+.featured { background: var(--cream); }
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.6rem;
+}
+.dish-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  border: 1px solid rgba(201,162,39,.12);
+}
+.dish-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(201,162,39,.3);
+}
+.dish-img {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  background: linear-gradient(135deg, var(--cream-dark), var(--cream));
+  position: relative;
+}
+.dish-img .dish-badge {
+  position: absolute;
+  top: 10px; right: 10px;
+  font-size: 0.68rem;
+}
+.dish-body { padding: 1.2rem; }
+.dish-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.3rem; color: var(--green-deep); }
+.dish-desc { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; margin-bottom: 0.9rem; }
+.dish-footer { display: flex; align-items: center; justify-content: space-between; }
+.dish-price { font-size: 1.1rem; font-weight: 700; color: var(--saffron-dark); }
+.dish-price small { font-size: 0.78rem; font-weight: 400; color: var(--text-light); }
+.btn-add {
+  background: var(--green-deep);
+  color: var(--white);
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.btn-add:hover { background: var(--green-mid); transform: scale(1.04); }
+
+/* ============================================================
+   WHY CHOOSE US
+   ============================================================ */
+.why-us { background: var(--green-deep); }
+.why-us .section-title { color: var(--cream); }
+.why-us .section-sub  { color: rgba(255,255,255,.6); }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.4rem;
+}
+.why-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(201,162,39,.2);
+  border-radius: var(--radius);
+  padding: 1.8rem 1.4rem;
+  text-align: center;
+  transition: var(--transition);
+}
+.why-card:hover {
+  background: rgba(255,255,255,.1);
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+.why-icon {
+  font-size: 2.4rem;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+.why-card h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 0.4rem; }
+.why-card p  { color: rgba(255,255,255,.65); font-size: 0.84rem; line-height: 1.55; }
+
+/* ============================================================
+   REVIEWS
+   ============================================================ */
+.reviews { background: var(--cream-dark); }
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.6rem;
+}
+.review-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--saffron);
+  transition: var(--transition);
+}
+.review-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.review-stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 0.7rem; }
+.review-text { font-style: italic; color: var(--text-mid); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+.review-author { display: flex; align-items: center; gap: 0.7rem; }
+.review-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,var(--green-mid),var(--saffron)); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: 1rem; }
+.review-info strong { display: block; font-size: 0.88rem; color: var(--green-deep); }
+.review-info small  { color: var(--text-light); font-size: 0.76rem; }
+
+/* ============================================================
+   CONTACT (HOME PAGE)
+   ============================================================ */
+.home-contact { background: var(--white); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+.contact-icon {
+  width: 46px; height: 46px;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.contact-info-item h4 { color: var(--green-deep); font-size: 0.95rem; margin-bottom: 0.2rem; }
+.contact-info-item p  { color: var(--text-mid); font-size: 0.88rem; line-height: 1.5; }
+.map-placeholder {
+  background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+  border-radius: var(--radius-lg);
+  height: 300px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 0.6rem; color: var(--white);
+  font-size: 3rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.map-placeholder:hover { opacity: .9; }
+.map-placeholder p { font-size: 0.9rem; color: var(--gold-light); }
+
+/* ============================================================
+   PAGES — GENERAL
+   ============================================================ */
+.page { display: none; padding-top: 80px; }
+.page.active { display: block; }
+
+.page-hero {
+  background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+  padding: 4rem 0 2.4rem;
+  text-align: center;
+}
+.page-hero h1 { color: var(--white); font-size: clamp(2rem, 5vw, 3rem); }
+.page-hero p  { color: rgba(255,255,255,.7); margin-top: 0.4rem; font-size: 0.95rem; }
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--gold-light);
+}
+.breadcrumb span { color: rgba(255,255,255,.5); }
+
+/* ============================================================
+   MENU PAGE
+   ============================================================ */
+.menu-page { background: var(--cream); min-height: 100vh; }
+
+/* ─ Search bar ─ */
+.menu-search-wrap {
+  background: var(--green-deep);
+  padding: 1.6rem 0;
+}
+.search-bar {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.search-bar input {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 3rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: rgba(255,255,255,.12);
+  color: var(--white);
+  outline: none;
+  transition: var(--transition);
+}
+.search-bar input::placeholder { color: rgba(255,255,255,.5); }
+.search-bar input:focus { background: rgba(255,255,255,.18); }
+.search-icon {
+  position: absolute;
+  left: 1rem; top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem; color: rgba(255,255,255,.6);
+  pointer-events: none;
+}
+.search-clear {
+  position: absolute;
+  right: 0.8rem; top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  color: rgba(255,255,255,.5);
+  font-size: 1.1rem;
+  padding: 0.2rem;
+  display: none;
+  cursor: pointer;
+}
+.search-clear.visible { display: block; }
+
+/* ─ Category filters ─ */
+.category-filters { background: var(--white); border-bottom: 1px solid var(--cream-dark); }
+.filters-scroll {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 1rem 0;
+  scrollbar-width: none;
+}
+.filters-scroll::-webkit-scrollbar { display: none; }
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 1rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1.5px solid var(--cream-dark);
+  color: var(--text-mid);
+  background: var(--cream);
+  transition: var(--transition);
+}
+.filter-btn:hover { border-color: var(--saffron); color: var(--saffron-dark); }
+.filter-btn.active {
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+  color: var(--white);
+}
+
+/* ─ Items count ─ */
+.menu-count { padding: 1.2rem 0 0.4rem; color: var(--text-light); font-size: 0.88rem; }
+
+/* ─ Menu grid ─ */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.4rem;
+  padding: 1.2rem 0 3rem;
+}
+.menu-item {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid transparent;
+  transition: var(--transition);
+  animation: fadeUp 0.35s ease both;
+}
+.menu-item:hover {
+  border-color: rgba(201,162,39,.25);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.menu-item-emoji {
+  height: 120px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+  background: linear-gradient(135deg, var(--cream-dark), var(--cream));
+}
+.menu-item-body { padding: 1rem 1.1rem 1.1rem; }
+.menu-item-cat {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--saffron);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.menu-item-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--green-deep); margin-bottom: 0.3rem; }
+.menu-item-desc { font-size: 0.78rem; color: var(--text-light); line-height: 1.5; margin-bottom: 0.8rem; }
+.menu-item-footer { display: flex; align-items: center; justify-content: space-between; }
+.menu-item-price { font-size: 1.05rem; font-weight: 700; color: var(--saffron-dark); }
+.menu-item-price::before { content: '₹'; }
+
+/* ─ Cart controls ─ */
+.cart-controls { display: flex; align-items: center; gap: 0.4rem; }
+.qty-btn {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--green-mid);
+  color: var(--green-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: var(--transition);
+  line-height: 1;
+}
+.qty-btn:hover { background: var(--green-deep); border-color: var(--green-deep); color: var(--white); }
+.qty-display {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--green-deep);
+}
+.btn-add-cart {
+  background: var(--green-deep);
+  color: var(--white);
+  padding: 0.38rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.btn-add-cart:hover { background: var(--green-mid); }
+
+/* ─ No results ─ */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 0;
+  color: var(--text-light);
+}
+.no-results span { font-size: 3rem; display: block; margin-bottom: 0.8rem; }
+
+/* ============================================================
+   CART SIDEBAR
+   ============================================================ */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+
+.cart-sidebar {
+  position: fixed;
+  top: 0; right: 0;
+  width: 100%;
+  max-width: 420px;
+  height: 100vh;
+  background: var(--white);
+  z-index: 1101;
+  transform: translateX(100%);
+  transition: transform .35s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+.cart-sidebar.open { transform: translateX(0); }
+
+.cart-header {
+  background: var(--green-deep);
+  color: var(--white);
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.cart-header h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+.cart-close { color: var(--white); font-size: 1.5rem; line-height: 1; padding: 0.2rem; }
+
+.cart-items { flex: 1; overflow-y: auto; padding: 1rem; }
+.cart-empty  { text-align: center; padding: 3rem 1rem; color: var(--text-light); }
+.cart-empty span { font-size: 3rem; display: block; margin-bottom: 0.8rem; }
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--cream-dark);
+}
+.cart-item-emoji { font-size: 2rem; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-info strong { display: block; font-size: 0.88rem; color: var(--green-deep); margin-bottom: 0.1rem; }
+.cart-item-info span  { font-size: 0.8rem; color: var(--saffron-dark); font-weight: 600; }
+.cart-item-controls { display: flex; align-items: center; gap: 0.35rem; }
+
+.cart-footer {
+  padding: 1.2rem 1.4rem;
+  border-top: 1px solid var(--cream-dark);
+  flex-shrink: 0;
+  background: var(--cream);
+}
+.cart-subtotal, .cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  margin-bottom: 0.4rem;
+}
+.cart-total { font-size: 1rem; font-weight: 700; color: var(--green-deep); margin-top: 0.6rem; border-top: 1px solid var(--cream-dark); padding-top: 0.6rem; }
+
+.checkout-form { margin-top: 1rem; }
+.checkout-form input {
+  width: 100%;
+  border: 1.5px solid var(--cream-dark);
+  border-radius: 7px;
+  padding: 0.6rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.86rem;
+  color: var(--text-dark);
+  margin-bottom: 0.6rem;
+  outline: none;
+  transition: border-color .25s;
+}
+.checkout-form input:focus { border-color: var(--saffron); }
+.btn-whatsapp {
+  width: 100%;
+  background: #25d366;
+  color: var(--white);
+  padding: 0.85rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  transition: var(--transition);
+}
+.btn-whatsapp:hover { background: #128c7e; transform: translateY(-1px); }
+
+/* ── Cart FAB ── */
+.cart-fab {
+  position: fixed;
+  bottom: 7rem;
+  right: 1.4rem;
+  background: var(--green-deep);
+  color: var(--white);
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: var(--shadow-lg);
+  z-index: 900;
+  transition: var(--transition);
+}
+.cart-fab:hover { background: var(--green-mid); transform: scale(1.08); }
+.cart-fab .cart-count {
+  position: absolute;
+  top: -4px; right: -4px;
+  background: var(--saffron);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--white);
+}
+
+/* ============================================================
+   ABOUT PAGE
+   ============================================================ */
+.about-page { background: var(--cream); }
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+  padding: 4rem 0;
+}
+.about-story-img {
+  background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+  border-radius: var(--radius-lg);
+  height: 380px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7rem;
+  position: relative;
+  overflow: hidden;
+}
+.about-story-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(232,135,30,.1), transparent);
+}
+.about-story p { color: var(--text-mid); line-height: 1.8; margin-bottom: 1rem; font-size: 0.94rem; }
+.about-values {
+  background: var(--green-deep);
+  padding: 4rem 0;
+}
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+.value-card {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(201,162,39,.2);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  text-align: center;
+  color: var(--white);
+}
+.value-card span { font-size: 2.2rem; display: block; margin-bottom: 0.6rem; }
+.value-card h4   { color: var(--gold-light); margin-bottom: 0.3rem; font-size: 0.98rem; }
+.value-card p    { font-size: 0.8rem; color: rgba(255,255,255,.6); line-height: 1.5; }
+
+.team-section { padding: 4rem 0; }
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.4rem;
+  margin-top: 2rem;
+}
+.team-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem 1.4rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.team-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.team-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem;
+}
+.team-card h4 { color: var(--green-deep); font-size: 1rem; margin-bottom: 0.2rem; }
+.team-card p  { color: var(--text-light); font-size: 0.8rem; }
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+.contact-page { background: var(--cream); }
+.contact-page-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 2.5rem;
+  padding: 3.5rem 0;
+}
+.contact-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+.contact-card h3 { color: var(--green-deep); margin-bottom: 1.4rem; font-size: 1.3rem; }
+.contact-detail-item {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  margin-bottom: 1.4rem;
+}
+.contact-detail-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.contact-detail-item h4 { font-size: 0.9rem; color: var(--green-deep); margin-bottom: 0.15rem; }
+.contact-detail-item p  { font-size: 0.84rem; color: var(--text-mid); line-height: 1.5; }
+.contact-detail-item a  { color: var(--saffron-dark); }
+
+.contact-form-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+.contact-form-card h3 { color: var(--green-deep); margin-bottom: 1.4rem; font-size: 1.3rem; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--green-deep); margin-bottom: 0.35rem; }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  border: 1.5px solid var(--cream-dark);
+  border-radius: 7px;
+  padding: 0.65rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color .25s;
+  background: var(--cream);
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-color: var(--saffron); background: var(--white); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.btn-submit {
+  background: linear-gradient(135deg, var(--saffron), var(--saffron-dark));
+  color: var(--white);
+  padding: 0.82rem 2rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  width: 100%;
+  transition: var(--transition);
+  box-shadow: 0 4px 14px rgba(232,135,30,.3);
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(232,135,30,.4); }
+
+/* ============================================================
+   FLOATING BUTTONS
+   ============================================================ */
+.fab-wrap {
+  position: fixed;
+  bottom: 1.4rem;
+  right: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  z-index: 900;
+}
+.fab {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.35rem;
+  box-shadow: var(--shadow-lg);
+  transition: var(--transition);
+  text-decoration: none;
+}
+.fab:hover { transform: scale(1.12); }
+.fab-whatsapp { background: #25d366; color: var(--white); }
+.fab-call     { background: var(--saffron); color: var(--white); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--green-deep);
+  color: rgba(255,255,255,.75);
+  padding: 3rem 0 1.2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.footer-brand p { font-size: 0.84rem; margin-top: 0.7rem; line-height: 1.6; color: rgba(255,255,255,.6); }
+.footer-col h4 { color: var(--gold-light); font-size: 0.92rem; margin-bottom: 1rem; font-weight: 600; }
+.footer-col ul li { margin-bottom: 0.5rem; }
+.footer-col ul li a { font-size: 0.84rem; color: rgba(255,255,255,.65); transition: color .25s; }
+.footer-col ul li a:hover { color: var(--saffron-glow); }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.2rem;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,.45);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.footer-veg { color: #56c234; font-weight: 700; }
+
+/* ============================================================
+   SCROLL ANIMATIONS
+   ============================================================ */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast {
+  position: fixed;
+  bottom: 8rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--green-deep);
+  color: var(--white);
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 2000;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .contact-grid, .about-story, .contact-page-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .nav-links { display: none; flex-direction: column; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--green-deep); justify-content: center; align-items: center; gap: 2rem; z-index: 999; }
+  .nav-links.open { display: flex; }
+  .nav-links a { font-size: 1.3rem; }
+  .hamburger { display: flex; z-index: 1000; }
+  .hero-stats { gap: 1.5rem; }
+  .featured-grid, .menu-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .featured-grid, .menu-grid { grid-template-columns: 1fr; }
+  .why-grid, .reviews-grid, .values-grid, .team-grid { grid-template-columns: 1fr; }
+  .hero-btns { flex-direction: column; }
+  .cart-sidebar { max-width: 100%; }
+}
+
+</style>
+  <!-- Preload fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a class="nav-logo" href="#" onclick="navigate('home')">
+      <div class="nav-logo-icon">🕉️</div>
+      <div class="nav-logo-text">
+        <span>Shiva Dhaba</span>
+        <small>🌿 Pure Vegetarian</small>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#" data-page="home"    onclick="navigate('home');    toggleMenu()" class="active">Home</a></li>
+      <li><a href="#" data-page="menu"    onclick="navigate('menu');    toggleMenu()">Menu</a></li>
+      <li><a href="#" data-page="about"   onclick="navigate('about');   toggleMenu()">About Us</a></li>
+      <li><a href="#" data-page="contact" onclick="navigate('contact'); toggleMenu()">Contact</a></li>
+      <li><a href="#" class="nav-cta"     onclick="navigate('menu');    toggleMenu()">Order Now</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-badge">🌿 100% Pure Vegetarian</div>
+      <h1 class="hero-title">Welcome to<br><em>Shiva Dhaba</em></h1>
+      <p class="hero-tagline">"Swad Mein Aastha, Pyaar Mein Pakaya"</p>
+      <p class="hero-desc">
+        Experience the soul of Indian vegetarian cooking — slow-simmered dals, tandoor-fresh breads,
+        rich paneer curries, and crispy South Indian favourites. Every dish is made with devotion and served with warmth.
+      </p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="navigate('menu')">🍽️ Explore Menu</a>
+        <a href="tel:+918197546833" class="btn-outline">📞 Call to Order</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>150+</strong><span>Menu Items</span></div>
+        <div class="hero-stat"><strong>10+</strong><span>Years of Service</span></div>
+        <div class="hero-stat"><strong>500+</strong><span>Happy Customers</span></div>
+        <div class="hero-stat"><strong>100%</strong><span>Pure Veg</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Featured Dishes ── -->
+  <section class="section featured">
+    <div class="container">
+      <div class="text-center reveal">
+        <h2 class="section-title">Our <span>Signature</span> Dishes</h2>
+        <p class="section-sub">Handpicked favourites loved by our customers</p>
+      </div>
+      <div class="featured-grid" id="featured-grid"><!-- JS renders --></div>
+      <div class="text-center" style="margin-top:2rem">
+        <a href="#" class="btn-primary" onclick="navigate('menu')">View Full Menu (150+ Items) →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Why Choose Us ── -->
+  <section class="section why-us">
+    <div class="container">
+      <div class="text-center reveal">
+        <h2 class="section-title" style="color:var(--cream)">Why Choose <span>Shiva Dhaba</span></h2>
+        <p class="section-sub" style="color:rgba(255,255,255,.55)">We don't just serve food — we serve love</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal reveal-delay-1">
+          <span class="why-icon">🌿</span>
+          <h3>100% Pure Vegetarian</h3>
+          <p>We are a proudly pure-veg kitchen. Not a single non-vegetarian ingredient crosses our threshold.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <span class="why-icon">🔥</span>
+          <h3>Traditional Recipes</h3>
+          <p>Recipes passed down through generations — authentic spice blends that no packaged mix can replicate.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-3">
+          <span class="why-icon">🌾</span>
+          <h3>Fresh Ingredients Daily</h3>
+          <p>We source fresh vegetables, spices, and dairy every morning from trusted local suppliers.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-4">
+          <span class="why-icon">💰</span>
+          <h3>Pocket Friendly</h3>
+          <p>Dhaba-style generous portions at honest prices. Good food should never be out of reach.</p>
+        </div>
+        <div class="why-card reveal">
+          <span class="why-icon">🚚</span>
+          <h3>Quick Delivery</h3>
+          <p>Hot food delivered to your doorstep. Order via WhatsApp for a seamless experience.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-1">
+          <span class="why-icon">❤️</span>
+          <h3>Cooked with Love</h3>
+          <p>Every dish is seasoned with care and presented as if it were for our own family.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <span class="why-icon">🏆</span>
+          <h3>10+ Years of Trust</h3>
+          <p>A decade of serving the community. Our loyal regulars are our greatest achievement.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-3">
+          <span class="why-icon">🍃</span>
+          <h3>Hygienic Kitchen</h3>
+          <p>Our kitchen maintains strict cleanliness standards — we are inspected and certified.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Reviews ── -->
+  <section class="section reviews">
+    <div class="container">
+      <div class="text-center reveal">
+        <h2 class="section-title">What Our <span>Customers</span> Say</h2>
+        <p class="section-sub">Real stories from real food lovers</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card reveal reveal-delay-1">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"The Dal Makhani here is better than anything I have had in five-star restaurants. The slow-cooked depth of flavour is unmatched. This is my family's go-to for Sunday lunch every week!"</p>
+          <div class="review-author">
+            <div class="review-avatar">R</div>
+            <div class="review-info"><strong>Rajesh Sharma</strong><small>Regular customer since 2019</small></div>
+          </div>
+        </div>
+        <div class="review-card reveal reveal-delay-3">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Ordered 20 items for our office party via WhatsApp. Everything arrived hot and on time. The Paneer Butter Masala and Garlic Naan were superhit. Will definitely order again!"</p>
+          <div class="review-author">
+            <div class="review-avatar">A</div>
+            <div class="review-info"><strong>Amit Gupta</strong><small>Corporate client</small></div>
+          </div>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">"Very authentic flavours — the Aloo Tikki chaat takes me straight back to my childhood in Agra. The chai is strong and perfect. Reasonable prices for such quality food."</p>
+          <div class="review-author">
+            <div class="review-avatar">S</div>
+            <div class="review-info"><strong>Sunita Verma</strong><small>Local resident</small></div>
+          </div>
+        </div>
+        <div class="review-card reveal reveal-delay-1">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"As a Jain, finding a truly pure-veg restaurant is difficult. Shiva Dhaba not only promises but delivers. The Panchmel Dal and Jeera Rice are divine. My whole family loves this place."</p>
+          <div class="review-author">
+            <div class="review-avatar">V</div>
+            <div class="review-info"><strong>Vikram Jain</strong><small>Loyal patron</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact snippet ── -->
+  <section class="section home-contact">
+    <div class="container">
+      <div class="text-center reveal" style="margin-bottom:2.5rem">
+        <h2 class="section-title">Visit Us or <span>Order Online</span></h2>
+        <p class="section-sub">We are open every day — come dine or order from home</p>
+      </div>
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="contact-info-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Our Location</h4>
+              <p>Near Main Market, Harihar<br>Karnataka — 577601</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <h4>Opening Hours</h4>
+              <p>Monday – Sunday<br>8:00 AM – 10:30 PM</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Call / WhatsApp</h4>
+              <p><a href="tel:+918197546833">+91 81975 46833</a></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">🌐</div>
+            <div>
+              <h4>Social Media</h4>
+              <p>@ShivaDhaba on Facebook & Instagram</p>
+            </div>
+          </div>
+          <a href="#" class="btn-primary" onclick="navigate('menu')">🍽️ Order Now</a>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="map-placeholder" onclick="window.open('https://maps.google.com','_blank')">
+            🗺️
+            <p>Click to Open in Google Maps</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ════════════════════════════════════════════════════════
+     MENU PAGE
+════════════════════════════════════════════════════════ -->
+<div class="page menu-page" id="page-menu">
+
+  <div class="page-hero">
+    <h1>🍽️ Our Menu</h1>
+    <p>150+ pure vegetarian dishes — freshly prepared every day</p>
+    <div class="breadcrumb">Home <span>/</span> Menu</div>
+  </div>
+
+  <!-- Search -->
+  <div class="menu-search-wrap">
+    <div class="container">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search dishes, ingredients…" oninput="handleSearch(event)" autocomplete="off"/>
+        <button class="search-clear" onclick="clearSearch()">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Filters -->
+  <div class="category-filters">
+    <div class="container">
+      <div class="filters-scroll" id="category-filters"><!-- JS renders --></div>
+    </div>
+  </div>
+
+  <!-- Items -->
+  <div class="container">
+    <p class="menu-count" id="menu-count"></p>
+    <div class="menu-grid" id="menu-grid"><!-- JS renders --></div>
+  </div>
+
+</div><!-- /page-menu -->
+
+<!-- ════════════════════════════════════════════════════════
+     ABOUT PAGE
+════════════════════════════════════════════════════════ -->
+<div class="page about-page" id="page-about">
+
+  <div class="page-hero">
+    <h1>🕉️ About Shiva Dhaba</h1>
+    <p>Our story, our values, our people</p>
+    <div class="breadcrumb">Home <span>/</span> About Us</div>
+  </div>
+
+  <!-- Story -->
+  <section class="section" style="background:var(--cream)">
+    <div class="container about-story">
+      <div class="about-story-img reveal">🍛</div>
+      <div class="reveal reveal-delay-1">
+        <span class="badge" style="margin-bottom:1rem">Our Story</span>
+        <h2 class="section-title" style="margin-bottom:1rem">A Decade of <span>Pure Flavour</span></h2>
+        <p>Shiva Dhaba was born from a simple belief: vegetarian food, when made with devotion, can be the most satisfying meal on earth. Founded over ten years ago by the Sharma family in Harihar, Karnataka, we started as a humble roadside eatery with just a clay tandoor and a handful of recipes passed down by our grandmother.</p>
+        <p>Over the years, our menu has grown to over 150 items — from North Indian classics like Dal Makhani and Paneer Butter Masala, to South Indian delights like Masala Dosa and Medu Vada, to mouthwatering street snacks and refreshing beverages. But our soul has remained unchanged.</p>
+        <p>Today, Shiva Dhaba serves hundreds of families every day. We have catered office lunches, birthday parties, religious ceremonies, and quiet weeknight dinners. Every meal we send out carries the same warmth we would offer a guest in our own home.</p>
+        <p>We are proudly, uncompromisingly, and joyfully <strong>100% pure vegetarian</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section about-values">
+    <div class="container">
+      <div class="text-center reveal">
+        <h2 class="section-title" style="color:var(--cream)">What We <span>Stand For</span></h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal"><span>🌿</span><h4>Purity</h4><p>No eggs, no meat, no cross-contamination. Ever.</p></div>
+        <div class="value-card reveal reveal-delay-1"><span>❤️</span><h4>Devotion</h4><p>Food cooked with intention is food that nourishes both body and spirit.</p></div>
+        <div class="value-card reveal reveal-delay-2"><span>🌾</span><h4>Freshness</h4><p>We source fresh produce daily and cook to order, never in advance.</p></div>
+        <div class="value-card reveal reveal-delay-3"><span>🤝</span><h4>Community</h4><p>A dhaba belongs to its neighbourhood. We give back every chance we get.</p></div>
+        <div class="value-card reveal"><span>🔬</span><h4>Hygiene</h4><p>Clean hands, clean surfaces, clean food. We hold ourselves to the highest standard.</p></div>
+        <div class="value-card reveal reveal-delay-1"><span>💰</span><h4>Affordability</h4><p>Good food is not a luxury. We price every dish so every family can enjoy it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section team-section">
+    <div class="container">
+      <div class="text-center reveal">
+        <h2 class="section-title">Meet the <span>Family</span></h2>
+        <p class="section-sub">The people behind every delicious plate</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-avatar">👨‍🍳</div>
+          <h4>Ramesh Sharma</h4>
+          <p>Head Chef & Founder<br><small>40 years of cooking experience</small></p>
+        </div>
+        <div class="team-card reveal reveal-delay-1">
+          <div class="team-avatar">👩‍🍳</div>
+          <h4>Sunita Sharma</h4>
+          <p>Co-Founder & Recipe Curator<br><small>Keeper of grandmother's recipes</small></p>
+        </div>
+        <div class="team-card reveal reveal-delay-2">
+          <div class="team-avatar">👨‍💼</div>
+          <h4>Aditya Sharma</h4>
+          <p>Operations Manager<br><small>Ensuring every order is perfect</small></p>
+        </div>
+        <div class="team-card reveal reveal-delay-3">
+          <div class="team-avatar">👨‍🍳</div>
+          <h4>Ravi Kumar</h4>
+          <p>Tandoor Specialist<br><small>15 years of tandoor mastery</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-about -->
+
+<!-- ════════════════════════════════════════════════════════
+     CONTACT PAGE
+════════════════════════════════════════════════════════ -->
+<div class="page contact-page" id="page-contact">
+
+  <div class="page-hero">
+    <h1>📞 Contact Us</h1>
+    <p>We'd love to hear from you — reach out for orders, events, or feedback</p>
+    <div class="breadcrumb">Home <span>/</span> Contact</div>
+  </div>
+
+  <div class="container">
+    <div class="contact-page-grid">
+
+      <!-- Info -->
+      <div class="contact-card reveal">
+        <h3>Get In Touch</h3>
+        <div class="contact-detail-item">
+          <div class="contact-detail-icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>Near Main Market, Harihar<br>Karnataka — 577601</p>
+          </div>
+        </div>
+        <div class="contact-detail-item">
+          <div class="contact-detail-icon">📞</div>
+          <div>
+            <h4>Phone / WhatsApp</h4>
+            <p><a href="tel:+918197546833">+91 81975 46833</a></p>
+          </div>
+        </div>
+        <div class="contact-detail-item">
+          <div class="contact-detail-icon">🕐</div>
+          <div>
+            <h4>Opening Hours</h4>
+            <p>Every day: 8:00 AM – 10:30 PM<br>No holidays — we love feeding you!</p>
+          </div>
+        </div>
+        <div class="contact-detail-item">
+          <div class="contact-detail-icon">🚚</div>
+          <div>
+            <h4>Delivery Radius</h4>
+            <p>Home delivery within 5 km<br>Minimum order ₹200</p>
+          </div>
+        </div>
+        <div class="contact-detail-item">
+          <div class="contact-detail-icon">🎉</div>
+          <div>
+            <h4>Catering & Events</h4>
+            <p>We cater for parties, pujas, corporate lunches,<br>and all special occasions.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem">
+          <a href="https://wa.me/918197546833" target="_blank" class="btn-primary" style="font-size:.84rem;padding:.6rem 1.2rem">💬 WhatsApp Us</a>
+          <a href="tel:+918197546833" class="btn-primary" style="font-size:.84rem;padding:.6rem 1.2rem;background:linear-gradient(135deg,var(--green-mid),var(--green-deep))">📞 Call Now</a>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-card reveal reveal-delay-2">
+        <h3>Send Us a Message</h3>
+        <form onsubmit="handleContactForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cf-name">Full Name *</label>
+              <input type="text" id="cf-name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="cf-phone">Phone</label>
+              <input type="tel" id="cf-phone" placeholder="+91 XXXXX XXXXX" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cf-email">Email Address *</label>
+            <input type="email" id="cf-email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="cf-subject">Subject</label>
+            <select id="cf-subject">
+              <option value="">Select a topic</option>
+              <option>General Inquiry</option>
+              <option>Catering / Events</option>
+              <option>Feedback</option>
+              <option>Order Issue</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cf-message">Message *</label>
+            <textarea id="cf-message" placeholder="Tell us how we can help…" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">💬 Send via WhatsApp</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /page-contact -->
+
+<!-- ════════════════════════════════════════════════════════
+     FOOTER (shared)
+════════════════════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:.7rem">
+          <div class="nav-logo-icon">🕉️</div>
+          <div class="nav-logo-text">
+            <span>Shiva Dhaba</span>
+            <small>🌿 Pure Vegetarian</small>
+          </div>
+        </div>
+        <p>Authentic Indian vegetarian cooking, made with love and served with devotion. Visit us or order via WhatsApp.</p>
+        <p style="margin-top:.8rem"><span class="footer-veg">🟢 100% Pure Vegetarian</span></p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="navigate('home')">🏠 Home</a></li>
+          <li><a href="#" onclick="navigate('menu')">🍽️ Menu</a></li>
+          <li><a href="#" onclick="navigate('about')">🕉️ About Us</a></li>
+          <li><a href="#" onclick="navigate('contact')">📞 Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+918197546833">📞 +91 81975 46833</a></li>
+          <li><a href="https://wa.me/918197546833" target="_blank">💬 WhatsApp Order</a></li>
+          <li><a href="#">📍 Harihar, Karnataka</a></li>
+          <li><a href="#">🕐 8 AM – 10:30 PM Daily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Shiva Dhaba. All rights reserved.</span>
+      <span>Made with ❤️ for pure vegetarian food lovers</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════
+     CART SIDEBAR
+════════════════════════════════════════════════════════ -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<aside class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty"><span>🛒</span><p>Cart is empty</p></div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+    <div class="cart-subtotal"><span>Delivery</span><span>Free (≥ ₹200)</span></div>
+    <div class="cart-total"><span>Total</span><span id="cart-total">₹0</span></div>
+    <div class="checkout-form">
+      <input type="text"  id="customer-name"    placeholder="Your Name *" />
+      <input type="tel"   id="customer-phone"   placeholder="Phone Number *" />
+      <input type="text"  id="customer-address" placeholder="Delivery Address *" />
+      <button class="btn-whatsapp" onclick="placeOrder()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Place Order via WhatsApp
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- ════════════════════════════════════════════════════════
+     FLOATING BUTTONS
+════════════════════════════════════════════════════════ -->
+<button class="cart-fab" onclick="openCart()" aria-label="Open Cart">
+  🛒
+  <span class="cart-count" style="display:none">0</span>
+</button>
+
+<div class="fab-wrap">
+  <a class="fab fab-whatsapp" href="https://wa.me/918197546833" target="_blank" title="WhatsApp" aria-label="Chat on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <a class="fab fab-call" href="tel:+918197546833" title="Call Now" aria-label="Call Now">📞</a>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════════════════ -->
+<script>
+// ============================================================
+//  SHIVA DHABA — Menu Data
+//  Add / edit items here. Each item follows the same pattern.
+// ============================================================
+const menuData = [
+
+  // ─── ROTI & NAAN ────────────────────────────────────────
+  { id: 1,  name: "Tandoori Roti",          category: "roti-naan",      price: 20,  description: "Whole-wheat roti baked in a clay tandoor, soft inside with a light char.",                 emoji: "🫓" },
+  { id: 2,  name: "Butter Roti",            category: "roti-naan",      price: 25,  description: "Tandoori roti finished with a generous dollop of fresh white butter.",                       emoji: "🫓" },
+  { id: 3,  name: "Plain Naan",             category: "roti-naan",      price: 35,  description: "Classic leavened flatbread baked to pillowy perfection in the tandoor.",                    emoji: "🫓" },
+  { id: 4,  name: "Butter Naan",            category: "roti-naan",      price: 40,  description: "Soft naan brushed with melted butter — the crowd favourite.",                              emoji: "🫓" },
+  { id: 5,  name: "Garlic Naan",            category: "roti-naan",      price: 50,  description: "Naan topped with freshly minced garlic and coriander, rich and aromatic.",                  emoji: "🫓" },
+  { id: 6,  name: "Cheese Naan",            category: "roti-naan",      price: 70,  description: "Stuffed with molten cheese, a favourite among cheese lovers.",                             emoji: "🫓" },
+  { id: 7,  name: "Missi Roti",             category: "roti-naan",      price: 30,  description: "Spiced gram-flour flatbread — traditional Punjabi breakfast staple.",                       emoji: "🫓" },
+  { id: 8,  name: "Peshwari Naan",          category: "roti-naan",      price: 65,  description: "Sweet naan filled with coconut, almonds, and raisins.",                                    emoji: "🫓" },
+  { id: 9,  name: "Laccha Paratha",         category: "roti-naan",      price: 45,  description: "Multi-layered whole-wheat paratha with a crisp, flaky texture.",                           emoji: "🫓" },
+  { id: 10, name: "Kulcha",                 category: "roti-naan",      price: 45,  description: "Soft leavened bread from Amritsar, baked in the tandoor.",                                 emoji: "🫓" },
+  { id: 11, name: "Stuffed Kulcha",         category: "roti-naan",      price: 60,  description: "Kulcha stuffed with spiced potatoes and onions, served with chutney.",                     emoji: "🫓" },
+
+  // ─── PAROTA ─────────────────────────────────────────────
+  { id: 12, name: "Plain Parota",           category: "parota",         price: 30,  description: "Crispy, layered flatbread cooked on a tawa with minimal oil.",                             emoji: "🥞" },
+  { id: 13, name: "Aloo Parota",            category: "parota",         price: 50,  description: "Parota stuffed with spiced mashed potato — a Punjabi classic.",                            emoji: "🥞" },
+  { id: 14, name: "Gobi Parota",            category: "parota",         price: 50,  description: "Parota stuffed with seasoned grated cauliflower.",                                         emoji: "🥞" },
+  { id: 15, name: "Paneer Parota",          category: "parota",         price: 65,  description: "Parota stuffed with spiced crumbled paneer — rich and filling.",                           emoji: "🥞" },
+  { id: 16, name: "Onion Parota",           category: "parota",         price: 45,  description: "Layered parota with caramelised onions and green chillies.",                               emoji: "🥞" },
+  { id: 17, name: "Mix Veg Parota",         category: "parota",         price: 60,  description: "Parota filled with a medley of seasonal vegetables and spices.",                           emoji: "🥞" },
+  { id: 18, name: "Methi Parota",           category: "parota",         price: 45,  description: "Whole-wheat parota kneaded with fresh fenugreek leaves — earthy and healthy.",             emoji: "🥞" },
+  { id: 19, name: "Masala Parota",          category: "parota",         price: 55,  description: "Spiced parota cooked with butter, cumin, and chilli powder.",                              emoji: "🥞" },
+  { id: 20, name: "Egg-Less Cheese Parota", category: "parota",         price: 70,  description: "Crispy parota stuffed with melted cheese and mild spices.",                               emoji: "🥞" },
+
+  // ─── PANEER SPECIALS ─────────────────────────────────────
+  { id: 21, name: "Paneer Butter Masala",   category: "paneer",         price: 180, description: "Cottage cheese cubes in a velvety tomato-cashew gravy with cream.",                       emoji: "🧀" },
+  { id: 22, name: "Shahi Paneer",           category: "paneer",         price: 200, description: "Royal Mughal-style paneer in a rich almond and cream sauce.",                             emoji: "🧀" },
+  { id: 23, name: "Kadai Paneer",           category: "paneer",         price: 190, description: "Paneer tossed with bell peppers in a tangy, spiced kadai masala.",                        emoji: "🧀" },
+  { id: 24, name: "Palak Paneer",           category: "paneer",         price: 175, description: "Cottage cheese cubes in a smooth spinach and spice sauce.",                               emoji: "🧀" },
+  { id: 25, name: "Paneer Tikka Masala",    category: "paneer",         price: 210, description: "Tandoor-grilled paneer in a smoky, tangy masala curry.",                                  emoji: "🧀" },
+  { id: 26, name: "Matar Paneer",           category: "paneer",         price: 170, description: "Fresh green peas and paneer in a tomato-onion gravy.",                                    emoji: "🧀" },
+  { id: 27, name: "Paneer Lababdar",        category: "paneer",         price: 195, description: "Paneer in a rich, buttery onion-tomato gravy with kasuri methi.",                         emoji: "🧀" },
+  { id: 28, name: "Achari Paneer",          category: "paneer",         price: 185, description: "Paneer cooked with pickling spices — tangy and bold.",                                    emoji: "🧀" },
+  { id: 29, name: "Paneer Do Pyaza",        category: "paneer",         price: 185, description: "Paneer with double the onions — crispy fried and braised together.",                      emoji: "🧀" },
+  { id: 30, name: "Paneer Bhurji",          category: "paneer",         price: 160, description: "Scrambled paneer with onions, tomatoes, and aromatic spices.",                            emoji: "🧀" },
+  { id: 31, name: "Paneer Kolhapuri",       category: "paneer",         price: 200, description: "Fiery Maharashtrian paneer curry packed with coconut and chilli.",                        emoji: "🧀" },
+  { id: 32, name: "Chilli Paneer",          category: "paneer",         price: 195, description: "Indo-Chinese crispy paneer tossed in a sweet-spicy chilli sauce.",                        emoji: "🧀" },
+
+  // ─── DAL SPECIALS ────────────────────────────────────────
+  { id: 33, name: "Dal Makhani",            category: "dal",            price: 160, description: "Slow-cooked black lentils simmered overnight with butter and cream.",                     emoji: "🫘" },
+  { id: 34, name: "Dal Tadka",              category: "dal",            price: 130, description: "Yellow lentils tempered with cumin, garlic, and dried chilli.",                           emoji: "🫘" },
+  { id: 35, name: "Dal Fry",               category: "dal",            price: 140, description: "Toor dal fried with onions, tomatoes, and a robust tempering.",                           emoji: "🫘" },
+  { id: 36, name: "Chana Dal",             category: "dal",            price: 140, description: "Split Bengal gram cooked with tangy tomatoes and Indian spices.",                         emoji: "🫘" },
+  { id: 37, name: "Panchmel Dal",          category: "dal",            price: 155, description: "Five lentils blended together — a Rajasthani dal with depth.",                            emoji: "🫘" },
+  { id: 38, name: "Langar Wali Dal",       category: "dal",            price: 150, description: "Traditional whole-lentil dal slow-cooked in the Gurudwara style.",                        emoji: "🫘" },
+  { id: 39, name: "Masoor Dal",            category: "dal",            price: 130, description: "Red lentil dal — light, comforting, and packed with protein.",                            emoji: "🫘" },
+  { id: 40, name: "Moong Dal",             category: "dal",            price: 130, description: "Green gram dal, easy on the stomach and delicately spiced.",                              emoji: "🫘" },
+
+  // ─── RICE & BIRYANI ──────────────────────────────────────
+  { id: 41, name: "Veg Biryani",           category: "rice-biryani",   price: 200, description: "Long-grain basmati layered with spiced vegetables and fried onions.",                    emoji: "🍚" },
+  { id: 42, name: "Paneer Biryani",        category: "rice-biryani",   price: 230, description: "Basmati biryani with marinated paneer and whole spices.",                               emoji: "🍚" },
+  { id: 43, name: "Mushroom Biryani",      category: "rice-biryani",   price: 220, description: "Earthy mushrooms slow-cooked with basmati rice and saffron.",                           emoji: "🍚" },
+  { id: 44, name: "Jeera Rice",            category: "rice-biryani",   price: 100, description: "Steamed basmati rice tempered with cumin seeds — simple and fragrant.",                 emoji: "🍚" },
+  { id: 45, name: "Veg Pulao",             category: "rice-biryani",   price: 150, description: "One-pot rice with seasonal vegetables and whole spices.",                               emoji: "🍚" },
+  { id: 46, name: "Kashmiri Pulao",        category: "rice-biryani",   price: 180, description: "Saffron rice garnished with dry fruits and topped with fried paneer.",                  emoji: "🍚" },
+  { id: 47, name: "Curd Rice",             category: "rice-biryani",   price: 100, description: "Cooked rice mixed with fresh curd and tempered with mustard seeds.",                    emoji: "🍚" },
+  { id: 48, name: "Lemon Rice",            category: "rice-biryani",   price: 110, description: "Tangy South Indian lemon rice with peanuts and curry leaves.",                          emoji: "🍚" },
+  { id: 49, name: "Tomato Rice",           category: "rice-biryani",   price: 110, description: "South Indian-style rice cooked with tomatoes and spicy tempering.",                     emoji: "🍚" },
+  { id: 50, name: "Steamed Rice",          category: "rice-biryani",   price: 60,  description: "Plain steamed basmati — the perfect companion for any curry.",                          emoji: "🍚" },
+
+  // ─── CURRIES ─────────────────────────────────────────────
+  { id: 51, name: "Mix Veg Curry",         category: "curries",        price: 155, description: "Seasonal vegetables simmered in a robust North Indian masala gravy.",                   emoji: "🍲" },
+  { id: 52, name: "Aloo Gobi",             category: "curries",        price: 140, description: "Potato and cauliflower dry-cooked with turmeric and cumin — a home staple.",           emoji: "🍲" },
+  { id: 53, name: "Aloo Matar",            category: "curries",        price: 140, description: "Potato and green peas in a spicy, slightly tangy onion-tomato curry.",                 emoji: "🍲" },
+  { id: 54, name: "Baingan Bharta",        category: "curries",        price: 150, description: "Flame-roasted eggplant mashed and tempered with garlic and spices.",                   emoji: "🍲" },
+  { id: 55, name: "Bhindi Masala",         category: "curries",        price: 150, description: "Crispy okra cooked with onions, tomatoes, and Punjabi spices.",                        emoji: "🍲" },
+  { id: 56, name: "Jeera Aloo",            category: "curries",        price: 130, description: "Baby potatoes tossed in cumin and coriander — a dry, hearty side.",                    emoji: "🍲" },
+  { id: 57, name: "Rajma Masala",          category: "curries",        price: 155, description: "Kidney beans slow-cooked in a tangy onion-tomato masala gravy.",                       emoji: "🍲" },
+  { id: 58, name: "Chole Masala",          category: "curries",        price: 155, description: "Punjabi-style spiced chickpeas — bold, tangy, and satisfying.",                        emoji: "🍲" },
+  { id: 59, name: "Kadai Vegetables",      category: "curries",        price: 165, description: "Seasonal vegetables stir-fried in a wok with kadai spice blend.",                      emoji: "🍲" },
+  { id: 60, name: "Lauki Kofta",           category: "curries",        price: 160, description: "Bottle gourd dumplings in a creamy tomato gravy.",                                     emoji: "🍲" },
+  { id: 61, name: "Malai Kofta",           category: "curries",        price: 185, description: "Paneer and potato dumplings in a rich, creamy cashew sauce.",                          emoji: "🍲" },
+  { id: 62, name: "Aloo Palak",            category: "curries",        price: 145, description: "Spinach and potato curry — vibrant green, wholesome, and nutritious.",                 emoji: "🍲" },
+  { id: 63, name: "Mushroom Masala",       category: "curries",        price: 165, description: "Button mushrooms sautéed in a spicy Punjabi masala gravy.",                            emoji: "🍲" },
+  { id: 64, name: "Veg Kolhapuri",         category: "curries",        price: 165, description: "Fiery Maharashtrian vegetable curry with coconut and dried red chillies.",             emoji: "🍲" },
+
+  // ─── SOUTH INDIAN ────────────────────────────────────────
+  { id: 65, name: "Plain Dosa",            category: "south-indian",   price: 80,  description: "Crispy, golden rice-and-lentil crepe served with sambar and chutneys.",               emoji: "🥞" },
+  { id: 66, name: "Masala Dosa",           category: "south-indian",   price: 110, description: "Classic dosa with a spiced potato masala filling — South India's icon.",              emoji: "🥞" },
+  { id: 67, name: "Rava Dosa",             category: "south-indian",   price: 100, description: "Lacy, crispy dosa made from semolina — light and instantly prepared.",                emoji: "🥞" },
+  { id: 68, name: "Onion Dosa",            category: "south-indian",   price: 100, description: "Crispy dosa topped with caramelised onions and green chillies.",                      emoji: "🥞" },
+  { id: 69, name: "Paneer Dosa",           category: "south-indian",   price: 130, description: "Dosa stuffed with spiced crumbled paneer — a fusion favourite.",                      emoji: "🥞" },
+  { id: 70, name: "Idli (2 pcs)",          category: "south-indian",   price: 70,  description: "Steamed rice cakes served with coconut chutney and piping-hot sambar.",               emoji: "🫔" },
+  { id: 71, name: "Medu Vada (2 pcs)",     category: "south-indian",   price: 80,  description: "Crispy, golden lentil doughnuts with coconut chutney and sambar.",                    emoji: "🍩" },
+  { id: 72, name: "Sambar Vada",           category: "south-indian",   price: 90,  description: "Vada dunked in aromatic sambar and topped with chutney.",                             emoji: "🍩" },
+  { id: 73, name: "Pongal",               category: "south-indian",   price: 100, description: "Comforting rice-and-lentil porridge tempered with pepper and ghee.",                  emoji: "🍚" },
+  { id: 74, name: "Uttapam",              category: "south-indian",   price: 100, description: "Thick savoury pancake topped with onions, tomatoes, and chillies.",                   emoji: "🥞" },
+  { id: 75, name: "Curd Vada",            category: "south-indian",   price: 90,  description: "Vada soaked in chilled sweetened curd, topped with tangy chutneys.",                  emoji: "🍩" },
+  { id: 76, name: "Appam",               category: "south-indian",   price: 90,  description: "Kerala lacy rice hoppers — soft centre, crispy edges.",                               emoji: "🫔" },
+  { id: 77, name: "Coconut Chutney",      category: "south-indian",   price: 30,  description: "Freshly ground coconut chutney with green chilli and tempering.",                     emoji: "🥥" },
+  { id: 78, name: "Sambar (Bowl)",        category: "south-indian",   price: 50,  description: "Tangy tamarind lentil soup with vegetables and curry leaves.",                        emoji: "🥣" },
+
+  // ─── SNACKS ──────────────────────────────────────────────
+  { id: 79, name: "Samosa (2 pcs)",        category: "snacks",         price: 40,  description: "Golden pastry pockets stuffed with spiced potatoes and peas.",                        emoji: "🔺" },
+  { id: 80, name: "Aloo Tikki",            category: "snacks",         price: 60,  description: "Crispy potato patties topped with chutneys, chaat masala, and curd.",               emoji: "🥔" },
+  { id: 81, name: "Pav Bhaji",             category: "snacks",         price: 100, description: "Spiced vegetable mash served with buttered pav rolls — Mumbai street food.",         emoji: "🍞" },
+  { id: 82, name: "Bhel Puri",             category: "snacks",         price: 60,  description: "Puffed rice, sev, and veggies tossed with tamarind chutney.",                        emoji: "🥣" },
+  { id: 83, name: "Sev Puri",              category: "snacks",         price: 70,  description: "Crispy puris loaded with potato, chutneys, and crunchy sev.",                        emoji: "🥣" },
+  { id: 84, name: "Dahi Puri",             category: "snacks",         price: 80,  description: "Puris filled with potato, curd, chutneys, and pomegranate.",                         emoji: "🥣" },
+  { id: 85, name: "Pani Puri (6 pcs)",     category: "snacks",         price: 60,  description: "Hollow crispy balls filled with spiced mint water and chickpeas.",                   emoji: "🫙" },
+  { id: 86, name: "Vada Pav",              category: "snacks",         price: 40,  description: "Mumbai's favourite — spiced potato fritter in a soft bun with chutney.",             emoji: "🍔" },
+  { id: 87, name: "Kachori",               category: "snacks",         price: 40,  description: "Flaky deep-fried pastry stuffed with spiced lentil filling.",                        emoji: "🔺" },
+  { id: 88, name: "Dahi Bhalle",           category: "snacks",         price: 80,  description: "Soft lentil dumplings soaked in curd, drizzled with chutneys.",                     emoji: "🥣" },
+  { id: 89, name: "Aloo Chaat",            category: "snacks",         price: 70,  description: "Crispy potato cubes tossed with chutneys, spices, and pomegranate seeds.",          emoji: "🥔" },
+  { id: 90, name: "Palak Pakoda",          category: "snacks",         price: 80,  description: "Crispy spinach fritters — perfect monsoon snack.",                                   emoji: "🍃" },
+  { id: 91, name: "Onion Pakoda",          category: "snacks",         price: 70,  description: "Classic crunchy onion fritters with mint chutney.",                                  emoji: "🧅" },
+  { id: 92, name: "Paneer Tikka (6 pcs)",  category: "snacks",         price: 160, description: "Marinated cottage cheese cubes char-grilled in the tandoor.",                        emoji: "🧀" },
+  { id: 93, name: "Spring Roll (4 pcs)",   category: "snacks",         price: 100, description: "Crispy rolls stuffed with Indo-Chinese spiced vegetables.",                          emoji: "🌯" },
+  { id: 94, name: "French Fries",          category: "snacks",         price: 80,  description: "Golden, salted fries served with ketchup and mint chutney.",                         emoji: "🍟" },
+  { id: 95, name: "Bread Pakoda",          category: "snacks",         price: 60,  description: "Sliced bread dipped in spiced batter and deep-fried.",                              emoji: "🍞" },
+
+  // ─── BEVERAGES ───────────────────────────────────────────
+  { id: 96,  name: "Masala Chai",          category: "beverages",      price: 25,  description: "Strong Indian tea brewed with ginger, cardamom, and spices.",                       emoji: "☕" },
+  { id: 97,  name: "Adrak Chai",           category: "beverages",      price: 25,  description: "Classic ginger tea — warming, spicy, and aromatic.",                               emoji: "☕" },
+  { id: 98,  name: "Cold Coffee",          category: "beverages",      price: 80,  description: "Blended iced coffee topped with whipped cream.",                                   emoji: "🧋" },
+  { id: 99,  name: "Sweet Lassi",          category: "beverages",      price: 60,  description: "Chilled curd blended with sugar and rose water.",                                  emoji: "🥛" },
+  { id: 100, name: "Salted Lassi",         category: "beverages",      price: 60,  description: "Tangy curd drink seasoned with cumin and black salt.",                             emoji: "🥛" },
+  { id: 101, name: "Mango Lassi",          category: "beverages",      price: 80,  description: "Creamy curd blended with Alphonso mango pulp.",                                    emoji: "🥭" },
+  { id: 102, name: "Rose Sharbat",         category: "beverages",      price: 50,  description: "Chilled rose syrup drink with basil seeds — refreshing and fragrant.",             emoji: "🌹" },
+  { id: 103, name: "Fresh Lime Soda",      category: "beverages",      price: 50,  description: "Fizzy fresh lime with a choice of sweet, salted, or both.",                        emoji: "🍋" },
+  { id: 104, name: "Jal Jeera",            category: "beverages",      price: 45,  description: "Tangy cumin water with mint, tamarind, and chaat masala.",                         emoji: "🫙" },
+  { id: 105, name: "Coconut Water",        category: "beverages",      price: 60,  description: "Fresh tender coconut water served chilled.",                                       emoji: "🥥" },
+  { id: 106, name: "Watermelon Juice",     category: "beverages",      price: 70,  description: "Cold-pressed fresh watermelon juice with a pinch of black salt.",                  emoji: "🍉" },
+  { id: 107, name: "Orange Juice",         category: "beverages",      price: 80,  description: "Freshly squeezed orange juice served chilled.",                                    emoji: "🍊" },
+  { id: 108, name: "Buttermilk (Chaas)",   category: "beverages",      price: 40,  description: "Cooling spiced curd drink with cumin, ginger, and curry leaves.",                  emoji: "🥛" },
+  { id: 109, name: "Badam Milk",           category: "beverages",      price: 90,  description: "Warm almond milk with saffron, cardamom, and pistachio.",                         emoji: "🥛" },
+  { id: 110, name: "Mineral Water",        category: "beverages",      price: 20,  description: "Packaged drinking water (500 ml).",                                                emoji: "💧" },
+
+  // ─── DESSERTS ────────────────────────────────────────────
+  { id: 111, name: "Gulab Jamun (2 pcs)",  category: "desserts",       price: 60,  description: "Soft milk-solid dumplings soaked in rose-scented sugar syrup.",                    emoji: "🟤" },
+  { id: 112, name: "Rasgulla (2 pcs)",     category: "desserts",       price: 60,  description: "Light, spongy Bengal cottage cheese balls in light sugar syrup.",                  emoji: "⚪" },
+  { id: 113, name: "Kheer",               category: "desserts",       price: 80,  description: "Creamy rice pudding slow-cooked with milk, cardamom, and dry fruits.",             emoji: "🍮" },
+  { id: 114, name: "Gajar Halwa",          category: "desserts",       price: 90,  description: "Slow-cooked carrot halwa with ghee, milk, and dry fruits.",                        emoji: "🥕" },
+  { id: 115, name: "Moong Dal Halwa",      category: "desserts",       price: 100, description: "Rich, slow-cooked halwa from yellow lentils — a Rajasthani specialty.",            emoji: "🍮" },
+  { id: 116, name: "Rasmalai (2 pcs)",     category: "desserts",       price: 90,  description: "Soft paneer medallions soaked in chilled saffron rabri.",                         emoji: "🍮" },
+  { id: 117, name: "Jalebi",              category: "desserts",       price: 60,  description: "Crispy, syrup-soaked spirals — hot and freshly made.",                             emoji: "🍩" },
+  { id: 118, name: "Kulfi (1 pc)",         category: "desserts",       price: 60,  description: "Traditional Indian ice cream — dense and flavoured with pistachio.",               emoji: "🍦" },
+  { id: 119, name: "Mango Kulfi",          category: "desserts",       price: 70,  description: "Rich Alphonso mango kulfi on a stick — frozen delight.",                          emoji: "🍦" },
+  { id: 120, name: "Phirni",              category: "desserts",       price: 80,  description: "Ground rice pudding set in earthen bowls with saffron and rose.",                  emoji: "🍮" },
+  { id: 121, name: "Rabri",               category: "desserts",       price: 80,  description: "Thickened sweetened milk layered with malai — indulgent and rich.",               emoji: "🍮" },
+  { id: 122, name: "Ice Cream (2 scoops)", category: "desserts",       price: 80,  description: "Premium vanilla, strawberry, or chocolate — topped with a wafer.",                emoji: "🍨" },
+  { id: 123, name: "Shahi Tukda",          category: "desserts",       price: 90,  description: "Fried bread soaked in condensed milk, topped with rabri and dry fruits.",         emoji: "🍮" },
+
+  // ─── MORE PANEER ─────────────────────────────────────────
+  { id: 124, name: "Paneer Pasanda",       category: "paneer",         price: 200, description: "Paneer slices stuffed with dry fruits in a silky Mughlai gravy.",                 emoji: "🧀" },
+  { id: 125, name: "Paneer Makhani",       category: "paneer",         price: 195, description: "Paneer in an ultra-smooth, mildly sweet tomato-butter sauce.",                    emoji: "🧀" },
+
+  // ─── MORE CURRIES ─────────────────────────────────────────
+  { id: 126, name: "Soya Chunk Curry",     category: "curries",        price: 155, description: "Protein-rich soya chunks in a spicy onion-tomato masala.",                        emoji: "🍲" },
+  { id: 127, name: "Tindora Sabzi",        category: "curries",        price: 140, description: "Crispy ivy gourd stir-fried with mustard seeds and curry leaves.",                emoji: "🍲" },
+  { id: 128, name: "Methi Aloo",           category: "curries",        price: 145, description: "Fenugreek leaves cooked with potatoes — slightly bitter and aromatic.",           emoji: "🍲" },
+  { id: 129, name: "Gawar Phali",          category: "curries",        price: 140, description: "Cluster beans dry-cooked with sesame seeds and coconut.",                         emoji: "🍲" },
+  { id: 130, name: "Pumpkin Curry",        category: "curries",        price: 140, description: "Sweet and spicy pumpkin cooked with mustard and curry leaves.",                   emoji: "🍲" },
+
+  // ─── MORE SNACKS ──────────────────────────────────────────
+  { id: 131, name: "Dhokla",              category: "snacks",         price: 70,  description: "Steamed Gujarati gram-flour cake topped with mustard seeds and coriander.",       emoji: "🟡" },
+  { id: 132, name: "Khandvi",             category: "snacks",         price: 80,  description: "Thin, rolled gram-flour bites with coconut and coriander tempering.",             emoji: "🟡" },
+  { id: 133, name: "Corn Bhel",           category: "snacks",         price: 70,  description: "Sweet corn tossed with chutneys, sev, onions, and coriander.",                    emoji: "🌽" },
+  { id: 134, name: "Dabeli",              category: "snacks",         price: 60,  description: "Kutchi spiced potato in a bun with pomegranate and sev.",                         emoji: "🍔" },
+  { id: 135, name: "Papdi Chaat",         category: "snacks",         price: 80,  description: "Crispy papdi with potato, chickpeas, chutneys, and whipped curd.",               emoji: "🥣" },
+
+  // ─── MORE BEVERAGES ───────────────────────────────────────
+  { id: 136, name: "Thandai",             category: "beverages",      price: 90,  description: "Chilled milk drink with almonds, pepper, rose petals, and saffron.",             emoji: "🥛" },
+  { id: 137, name: "Aam Panna",           category: "beverages",      price: 60,  description: "Raw mango drink with cumin and mint — the perfect summer cooler.",               emoji: "🥭" },
+  { id: 138, name: "Strawberry Lassi",    category: "beverages",      price: 80,  description: "Creamy blended curd with fresh strawberry pulp.",                               emoji: "🍓" },
+  { id: 139, name: "Shikanjvi",           category: "beverages",      price: 40,  description: "Classic North Indian lemonade with roasted cumin and black salt.",              emoji: "🍋" },
+  { id: 140, name: "Kanji",               category: "beverages",      price: 50,  description: "Tangy purple carrot fermented drink with mustard — a probiotic treat.",         emoji: "🫙" },
+
+  // ─── MORE RICE ────────────────────────────────────────────
+  { id: 141, name: "Coconut Rice",        category: "rice-biryani",   price: 120, description: "South Indian rice tossed with fresh coconut and a curry-leaf tempering.",       emoji: "🍚" },
+  { id: 142, name: "Pea Pulao",           category: "rice-biryani",   price: 130, description: "Fragrant basmati pulao studded with fresh green peas.",                         emoji: "🍚" },
+  { id: 143, name: "Saffron Rice",        category: "rice-biryani",   price: 150, description: "Basmati rice infused with warm saffron strands and whole spices.",              emoji: "🍚" },
+
+  // ─── MORE DESSERTS ────────────────────────────────────────
+  { id: 144, name: "Ladoo (2 pcs)",       category: "desserts",       price: 60,  description: "Traditional besan ladoos rolled in ghee — sweet and crumbly.",                  emoji: "🟤" },
+  { id: 145, name: "Barfi (2 pcs)",       category: "desserts",       price: 70,  description: "Milk fudge squares garnished with silver varq and pistachio.",                  emoji: "🟣" },
+  { id: 146, name: "Halwa Sooji",         category: "desserts",       price: 70,  description: "Semolina halwa with ghee, saffron, and cashew nuts.",                          emoji: "🍮" },
+  { id: 147, name: "Malpua",              category: "desserts",       price: 80,  description: "Pancake-style dessert soaked in sugar syrup with rabri topping.",              emoji: "🍮" },
+  { id: 148, name: "Balushahi",           category: "desserts",       price: 60,  description: "Flaky, crispy Indian doughnut dipped in sugar syrup.",                         emoji: "🍩" },
+
+  // ─── MORE SOUTH INDIAN ────────────────────────────────────
+  { id: 149, name: "Pesarattu",           category: "south-indian",   price: 90,  description: "Green moong dosa with ginger-onion filling — nutritious and crispy.",          emoji: "🥞" },
+  { id: 150, name: "Bisibele Bath",       category: "south-indian",   price: 130, description: "Karnataka one-pot rice with lentils, vegetables, and spice powder.",           emoji: "🍲" },
+];
+
+// ─── Category definitions ────────────────────────────────────────────────────
+const categories = [
+  { id: "all",          label: "All Items",       icon: "🍽️" },
+  { id: "roti-naan",   label: "Roti & Naan",     icon: "🫓" },
+  { id: "parota",      label: "Parota",           icon: "🥞" },
+  { id: "paneer",      label: "Paneer Specials",  icon: "🧀" },
+  { id: "dal",         label: "Dal Specials",     icon: "🫘" },
+  { id: "rice-biryani",label: "Rice & Biryani",   icon: "🍚" },
+  { id: "curries",     label: "Curries",          icon: "🍲" },
+  { id: "south-indian",label: "South Indian",     icon: "🥞" },
+  { id: "snacks",      label: "Snacks",           icon: "🔺" },
+  { id: "beverages",   label: "Beverages",        icon: "☕" },
+  { id: "desserts",    label: "Desserts",         icon: "🍮" },
+];
+
+</script>
+<script>
+/* ============================================================
+   SHIVA DHABA — Main Application Script
+   ============================================================ */
+
+/* ── State ── */
+let cart = JSON.parse(sessionStorage.getItem('shiva-cart') || '[]');
+let currentPage = 'home';
+let activeCategory = 'all';
+let searchQuery = '';
+
+/* ── Helpers ── */
+const $ = id => document.getElementById(id);
+const saveCart = () => sessionStorage.setItem('shiva-cart', JSON.stringify(cart));
+
+function showToast(msg) {
+  let t = document.querySelector('.toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.className = 'toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const navLink = document.querySelector(`.nav-links a[data-page="${page}"]`);
+  if (navLink) navLink.classList.add('active');
+
+  currentPage = page;
+  if (page === 'menu') initMenuPage();
+}
+
+/* ── Hamburger ── */
+function toggleMenu() {
+  const h = document.querySelector('.hamburger');
+  const nl = document.querySelector('.nav-links');
+  h.classList.toggle('open');
+  nl.classList.toggle('open');
+}
+
+/* ── Sticky nav ── */
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.navbar');
+  if (nav) nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+/* ============================================================
+   HOME PAGE
+   ============================================================ */
+function initHomePage() {
+  renderFeatured();
+}
+
+function renderFeatured() {
+  const featured = menuData.filter((_, i) => [0, 21, 32, 64, 85, 110, 12, 40].includes(i));
+  const grid = document.getElementById('featured-grid');
+  if (!grid) return;
+
+  grid.innerHTML = featured.map(item => `
+    <div class="dish-card reveal">
+      <div class="dish-img">
+        <span>${item.emoji}</span>
+        <span class="badge dish-badge">Pure Veg</span>
+      </div>
+      <div class="dish-body">
+        <h3 class="dish-name">${item.name}</h3>
+        <p class="dish-desc">${item.description}</p>
+        <div class="dish-footer">
+          <div class="dish-price">₹${item.price} <small>per plate</small></div>
+          <button class="btn-add" onclick="addToCart(${item.id}); event.stopPropagation()">
+            + Add
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+/* ============================================================
+   MENU PAGE
+   ============================================================ */
+function initMenuPage() {
+  renderCategoryFilters();
+  renderMenuItems();
+}
+
+function renderCategoryFilters() {
+  const wrap = document.getElementById('category-filters');
+  if (!wrap) return;
+  wrap.innerHTML = categories.map(c => `
+    <button class="filter-btn ${c.id === activeCategory ? 'active' : ''}"
+            onclick="setCategory('${c.id}')">
+      ${c.icon} ${c.label}
+    </button>
+  `).join('');
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  renderCategoryFilters();
+  renderMenuItems();
+}
+
+function getFilteredItems() {
+  return menuData.filter(item => {
+    const matchCat = activeCategory === 'all' || item.category === activeCategory;
+    const q = searchQuery.trim().toLowerCase();
+    const matchSearch = !q || item.name.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+}
+
+function renderMenuItems() {
+  const grid = document.getElementById('menu-grid');
+  const countEl = document.getElementById('menu-count');
+  if (!grid) return;
+
+  const items = getFilteredItems();
+  if (countEl) countEl.textContent = `Showing ${items.length} item${items.length !== 1 ? 's' : ''}`;
+
+  if (items.length === 0) {
+    grid.innerHTML = `
+      <div class="no-results">
+        <span>🔍</span>
+        <p>No items found for "<strong>${searchQuery}</strong>"</p>
+        <p style="margin-top:.4rem;font-size:.82rem">Try a different keyword or category</p>
+      </div>`;
+    return;
+  }
+
+  const catMap = {};
+  categories.forEach(c => { catMap[c.id] = c.label; });
+
+  grid.innerHTML = items.map((item, idx) => {
+    const cartItem = cart.find(c => c.id === item.id);
+    const qty = cartItem ? cartItem.qty : 0;
+    return `
+      <div class="menu-item" style="animation-delay:${Math.min(idx * 0.04, 0.4)}s">
+        <div class="menu-item-emoji">${item.emoji}</div>
+        <div class="menu-item-body">
+          <div class="menu-item-cat">${catMap[item.category] || item.category}</div>
+          <div class="menu-item-name">${item.name}</div>
+          <div class="menu-item-desc">${item.description}</div>
+          <div class="menu-item-footer">
+            <div class="menu-item-price">${item.price}</div>
+            ${qty === 0
+              ? `<button class="btn-add-cart" onclick="addToCart(${item.id})">+ Add</button>`
+              : `<div class="cart-controls">
+                   <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+                   <span class="qty-display">${qty}</span>
+                   <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                 </div>`
+            }
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* ─ Search ─ */
+function handleSearch(e) {
+  searchQuery = e.target.value;
+  const clearBtn = document.querySelector('.search-clear');
+  if (clearBtn) clearBtn.classList.toggle('visible', searchQuery.length > 0);
+  renderMenuItems();
+}
+
+function clearSearch() {
+  const inp = document.getElementById('search-input');
+  if (inp) { inp.value = ''; searchQuery = ''; }
+  const clearBtn = document.querySelector('.search-clear');
+  if (clearBtn) clearBtn.classList.remove('visible');
+  renderMenuItems();
+}
+
+/* ============================================================
+   CART
+   ============================================================ */
+function addToCart(id) {
+  const item = menuData.find(i => i.id === id);
+  if (!item) return;
+  const existing = cart.find(c => c.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id: item.id, name: item.name, price: item.price, emoji: item.emoji, qty: 1 });
+  }
+  saveCart();
+  updateCartUI();
+  renderMenuItems();
+  showToast(`✓ ${item.name} added to cart`);
+}
+
+function changeQty(id, delta) {
+  const idx = cart.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  saveCart();
+  updateCartUI();
+  renderMenuItems();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  saveCart();
+  updateCartUI();
+  renderCartSidebar();
+  renderMenuItems();
+}
+
+function getCartTotal() {
+  return cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+}
+function getCartCount() {
+  return cart.reduce((sum, c) => sum + c.qty, 0);
+}
+
+function updateCartUI() {
+  const count = getCartCount();
+  document.querySelectorAll('.cart-count').forEach(el => {
+    el.textContent = count;
+    el.style.display = count > 0 ? 'flex' : 'none';
+  });
+  renderCartSidebar();
+}
+
+function openCart() {
+  document.getElementById('cart-overlay').classList.add('open');
+  document.getElementById('cart-sidebar').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.getElementById('cart-sidebar').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderCartSidebar() {
+  const itemsEl = document.getElementById('cart-items');
+  if (!itemsEl) return;
+
+  if (cart.length === 0) {
+    itemsEl.innerHTML = `
+      <div class="cart-empty">
+        <span>🛒</span>
+        <p>Your cart is empty</p>
+        <p style="font-size:.8rem;margin-top:.4rem">Add some delicious items!</p>
+      </div>`;
+  } else {
+    itemsEl.innerHTML = cart.map(c => `
+      <div class="cart-item">
+        <span class="cart-item-emoji">${c.emoji}</span>
+        <div class="cart-item-info">
+          <strong>${c.name}</strong>
+          <span>₹${c.price} × ${c.qty} = ₹${c.price * c.qty}</span>
+        </div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="changeQty(${c.id}, -1)">−</button>
+          <span class="qty-display">${c.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${c.id}, 1)">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  const total = getCartTotal();
+  const subtotal = document.getElementById('cart-subtotal');
+  const totalEl  = document.getElementById('cart-total');
+  if (subtotal) subtotal.textContent = `₹${total}`;
+  if (totalEl)  totalEl.textContent  = `₹${total}`;
+  const footerEl = document.getElementById('cart-footer');
+  if (footerEl) footerEl.style.display = cart.length > 0 ? 'block' : 'none';
+}
+
+/* ============================================================
+   WHATSAPP ORDER
+   ============================================================ */
+function placeOrder() {
+  const name    = document.getElementById('customer-name')?.value.trim();
+  const phone   = document.getElementById('customer-phone')?.value.trim();
+  const address = document.getElementById('customer-address')?.value.trim();
+
+  if (cart.length === 0) { showToast('⚠️ Cart is empty!'); return; }
+  if (!name)    { showToast('⚠️ Please enter your name'); return; }
+  if (!phone)   { showToast('⚠️ Please enter your phone number'); return; }
+  if (!address) { showToast('⚠️ Please enter your delivery address'); return; }
+
+  const itemLines = cart.map(c => `• ${c.name} × ${c.qty} — ₹${c.price * c.qty}`).join('\n');
+  const total = getCartTotal();
+  const msg = `Hello Shiva Dhaba! 🙏
+
+I would like to place an order.
+
+*Order Details:*
+${itemLines}
+
+*Total Amount: ₹${total}*
+
+*Customer Name:* ${name}
+*Phone Number:* ${phone}
+*Delivery Address:* ${address}
+
+Please confirm my order. Thank you! 🙏`;
+
+  const waUrl = `https://wa.me/918197546833?text=${encodeURIComponent(msg)}`;
+  window.open(waUrl, '_blank');
+}
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+function handleContactForm(e) {
+  e.preventDefault();
+  const name    = document.getElementById('cf-name')?.value.trim();
+  const email   = document.getElementById('cf-email')?.value.trim();
+  const message = document.getElementById('cf-message')?.value.trim();
+  if (!name || !email || !message) { showToast('⚠️ Please fill all required fields'); return; }
+
+  const msg = `Hello Shiva Dhaba,\n\nMy name is ${name}.\nEmail: ${email}\n\n${message}`;
+  const waUrl = `https://wa.me/918197546833?text=${encodeURIComponent(msg)}`;
+  window.open(waUrl, '_blank');
+  showToast('✓ Message sent via WhatsApp!');
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+function observeReveal() {
+  const els = document.querySelectorAll('.reveal:not(.visible)');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('visible'));
+    return;
+  }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(el => obs.observe(el));
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  initHomePage();
+  updateCartUI();
+  observeReveal();
+
+  // Re-observe on scroll for sections not yet queued
+  window.addEventListener('scroll', () => observeReveal(), { passive: true });
+});
+
+</script>
+
+</body>
+</html>
